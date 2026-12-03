@@ -29,18 +29,23 @@ try {
     if ($method === 'POST' && $action === 'create') {
         $payload = json_decode(file_get_contents('php://input'), true);
 
-        if (!is_array($payload) || !isset($payload['nom']) || !is_string($payload['nom'])) {
+        if (
+            !is_array($payload)
+            || !isset($payload['titre'], $payload['description'])
+            || !is_string($payload['titre'])
+            || !is_string($payload['description'])
+        ) {
             sendJsonResponse(400, [
                 'success' => false,
-                'message' => 'Veuillez fournir un nom de Cours valide.',
+                'message' => 'Veuillez fournir un titre et une description valides.',
             ]);
         }
 
-        $genre = $service->addCours($payload['nom']);
+        $cours = $service->addCours($payload['titre'], $payload['description']);
         sendJsonResponse(201, [
             'success' => true,
             'message' => 'Cours ajouté avec succès',
-            'data' => $genre,
+            'data' => $cours,
         ]);
     }
 

@@ -11,6 +11,13 @@ abstract class BaseService
             throw new InvalidArgumentException("Le champ {$fieldName} est obligatoire.");
         }
 
-        return $value;
+     
+    return $value;
     }
+
+     protected function validateLentitregth(string $titre): void {
+            if (mb_strlen($titre) < 4) {
+                throw new \InvalidArgumentException("Le titre doit contenir plus de 4 caractères");
+            }
+        }
 }

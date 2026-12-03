@@ -13,11 +13,11 @@ class CoursDao extends BaseDao{
     }
 
     /**
-     * @return array<int, array{id: int, titre: string, description: string}>
+     * @return array<int, array{id_cours: int, titre: string, description: string}>
      */
     public function getAllCours(): array
     {
-        $statement = $this->pdo->query('SELECT id_cours, titre, description  FROM cours ORDER BY id ASC');
+        $statement = $this->pdo->query('SELECT id_cours, titre, description FROM cours ORDER BY id_cours ASC');
 
         return array_map(
             static fn(array $cours): array => [

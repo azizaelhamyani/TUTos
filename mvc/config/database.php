@@ -20,4 +20,5 @@ function getPDOConnection(): PDO {
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
 
+    return $connection;
 }
